@@ -27,6 +27,10 @@ Before proposing strategies, determine what kind of paper this is:
 | **Structural** | Need counterfactuals, welfare, or policy simulations; or reduced-form can't answer the question | Model specification + estimation strategy: environment, identification of parameters, estimation method |
 | **Theory + empirics** | Theoretical predictions need empirical testing | Model + empirical testing strategy: propositions, testable predictions, mapping to data |
 | **Descriptive / measurement** | New data, new measure, or documenting facts that revise beliefs | Measurement strategy: construction, validation, decomposition plan |
+| **Mediation / Moderation** | Testing indirect effects (X → M → Y) or conditional effects (X × W → Y) | Measurement-model plan, structural paths, mediation/moderation strategy, bootstrap parameters (≥5,000), CMB plan |
+| **Cross-lagged panel (CLPM)** | Longitudinal data, testing temporal ordering between two or more constructs | Panel structure, autoregressive + cross-lagged specification, RI-CLPM consideration, stationarity and invariance plan |
+| **Latent class analysis (LCA)** | Identifying unobserved subgroups / profiles from observed indicators | Class enumeration criteria (AIC, BIC, aBIC, entropy, BLRT), variable selection, distal outcomes plan |
+| **Descriptive / Cross-sectional survey** | Characterizing patterns, correlational evidence from a single wave | Variable selection, descriptive strategy, regression specification, explicit causality caveats |
 
 **A paper can combine types.** Many structural papers have a reduced-form motivation section. Many theory papers use reduced-form tests. State the primary type and note any secondary components.
 

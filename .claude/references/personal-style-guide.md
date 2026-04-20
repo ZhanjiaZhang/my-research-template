@@ -28,13 +28,11 @@ drafting against a stale voice profile.
 
 <!-- Quantitative patterns the writer should match. -->
 
-| Metric | Value | Example from corpus |
-|--------|-------|--------------------|
-| Median sentence length (words) | [e.g., 18] | [quoted sentence] |
-| Range (10th–90th pct) | [e.g., 8–32] | — |
-| Passive voice frequency | [e.g., low — 12%] | — |
-| First-person plural ("we") | [e.g., frequent in intro, rare in results] | — |
-| Em dash usage | [e.g., 1–2 per paragraph in intro, rarely in tables] | — |
+| Metric | Value |
+|--------|-------|
+| Median sentence length | ~20 words |
+| Passive voice | moderate (~25%, mainly in Method section) |
+| First-person plural | "The present study examined..." style |
 
 ---
 
@@ -64,21 +62,16 @@ drafting against a stale voice profile.
 <!-- Structural patterns specific to this author's papers. -->
 
 ### Introduction
-- [e.g., opens with a specific puzzle or policy moment, not a literature overview]
-- [e.g., headline number appears by paragraph 2]
-- [e.g., contribution paragraph names 3–4 specific prior papers]
-- [e.g., roadmap sentence is deliberately short — one line]
-
-### Empirical Strategy
-- [e.g., states the identifying variation before the equation]
-- [e.g., assumption-and-threat paragraph per assumption]
+- Open with prevalence/importance of the health issue
+- Theoretical framework paragraph
+- Gap identification
+- Hypotheses (numbered, directional)
+- "The present study" paragraph
 
 ### Results
-- [e.g., leads with magnitude and standard error in prose, then references table]
-- [e.g., heterogeneity reported with sign and scale before tables]
-
-### Conclusion
-- [e.g., one policy paragraph, one generalization paragraph, no summary paragraph]
+- Preliminary analyses first (descriptives, correlations)
+- Measurement model before structural model
+- Exact reporting: "β = .35, p < .001, 95% CI [.22, .48]"
 
 ---
 
@@ -88,13 +81,15 @@ drafting against a stale voice profile.
 
 <!-- The writer should feel free to use these — they're part of the author's voice. -->
 
-[e.g., "tighten", "anchor", "bite", "shock", "bite", "slack"]
+"examined", "revealed", "indicated", "demonstrated", "associated with",
+"consistent with", "contributed to", "accounted for", "the present study"
 
 ### Words the author avoids
 
 <!-- The writer should NOT use these — the author has rejected them elsewhere. -->
 
-[e.g., "delve", "leverage", "nuanced", "robust" (as an adjective), "comprehensive"]
+"delve", "leverage", "nuanced", "robust", "comprehensive", "interestingly",
+"it is worth noting", "needless to say", "in order to"
 
 ### Hedging pattern
 
@@ -128,10 +123,9 @@ drafting against a stale voice profile.
 
 <!-- Things the author has demonstrably removed from prior drafts — the writer should never re-introduce them. -->
 
-- [e.g., "In order to" → "To"]
-- [e.g., "A variety of" → specific list]
-- [e.g., rule-of-three lists in main text]
-- [e.g., em dash chains]
+- "In order to" → "To"
+- "A number of" → specific number
+- "It is important to note that" → delete entirely
 
 ---
 
@@ -139,6 +133,9 @@ drafting against a stale voice profile.
 
 <!-- Any global overrides to the defaults in writer.md and domain-profile.md. -->
 
-- [e.g., prefer "column (1)" over "specification (1)"]
-- [e.g., use "standard error" not "SE" in prose]
-- [e.g., never open a section with a block quote]
+- APA 7th edition throughout
+- Use "the present study" not "this paper"
+- Hypotheses stated as "H1:", "H2:", etc.
+- Effect sizes always reported alongside p-values
+- All drafts go to `paper/drafts/*.md`, NOT `paper/sections/*.tex`
+- Do NOT compile LaTeX during drafting

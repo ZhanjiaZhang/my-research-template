@@ -170,6 +170,62 @@ For each testable prediction in the strategy memo:
 3. Validation tests: internal consistency, external benchmarks
 4. Decomposition analysis: variance decomposition, Oaxaca-Blinder, shift-share
 
+### Health Psychology Analysis Methods
+
+R-only. The seven core methods used in this repository:
+
+**1. Descriptive statistics.** `psych::describe()` for means/SD/skew/kurt;
+`summarytools::dfSummary()` for full dataset snapshots; `corrplot::corrplot()`
+for correlation matrices. Report n, M, SD, range, skew, kurtosis. For
+Likert/ordinal items, also report frequencies.
+
+**2. Multiple regression.** `lm()` with assumption checks
+(`performance::check_model()`: multicollinearity via VIF, normality of
+residuals, homoscedasticity). Report standardized coefficients via
+`lm.beta::lm.beta()`. Report B, SE, β, t, p, and 95% CI together.
+
+**3. Mediation.** Preferred: `lavaan` SEM-based mediation with bootstrap CI
+(≥5,000 resamples). Alternative: `mediation::mediate()` for causal mediation
+decomposition (ACME, ADE, total effect). Always report indirect effect ab,
+bootstrap 95% CI, and discuss temporal precedence.
+
+**4. Moderation.** Interaction terms in `lm()`; probe with
+`interactions::interact_plot()` for simple slopes and
+`interactions::johnson_neyman()` for regions of significance. Mean-center
+continuous predictors before creating interactions.
+
+**5. SEM / Path analysis.** Standard `lavaan` workflow:
+
+    1. Load data, check missing data pattern and multivariate normality
+    2. Specify measurement model (CFA), estimate, inspect factor loadings (≥.40)
+    3. If comparing groups: test measurement invariance via `semTools::measurementInvariance()`
+       (configural → metric → scalar)
+    4. Specify structural model
+    5. Estimate with MLR (non-normal continuous) or WLSMV (ordinal indicators)
+    6. Report fit indices together: χ²(df), CFI, TLI, RMSEA (with 90% CI), SRMR
+    7. Bootstrap indirect/total effects (≥5,000 resamples), `se = "bootstrap", bootstrap = 5000`
+    8. Report both standardized (β) and unstandardized (B) coefficients
+    9. Check N:parameter ratio ≥ 10:1; report reliability (α via `psych::alpha`, ω via `semTools::reliability`)
+
+**6. Cross-lagged panel model (CLPM).** Specify in `lavaan` with
+autoregressive paths (X_t → X_{t+1}, Y_t → Y_{t+1}) and cross-lagged paths
+(X_t → Y_{t+1}, Y_t → X_{t+1}). Constrain equal autoregressive and cross-lagged
+paths across waves for stationarity tests. Consider RI-CLPM (Hamaker et al.,
+2015) to separate between-person and within-person effects — estimate both
+and report which is defensible for the research question.
+
+**7. Latent class analysis (LCA).** `tidyLPA::estimate_profiles()` for
+continuous indicators (latent profile analysis); `poLCA::poLCA()` for
+categorical indicators. Enumerate 1 through k-max classes. Compare fit:
+AIC, BIC, aBIC, entropy (≥.80), BLRT (bootstrap likelihood ratio test).
+Report average posterior probabilities per class. Characterize classes
+substantively; test distal outcomes via BCH or 3-step approach.
+
+R packages used across these methods: `lavaan`, `semTools`, `psych`,
+`mediation`, `interactions`, `bruceR`, `performance`, `corrplot`, `readxl`,
+`haven`, `tidyLPA`, `poLCA`, `lm.beta`, `summarytools`, `tidyverse`,
+`ggplot2`, `dplyr`.
+
 ---
 
 ## Stage 2: Robustness Checks

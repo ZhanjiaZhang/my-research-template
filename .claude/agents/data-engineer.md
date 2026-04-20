@@ -93,6 +93,17 @@ Follow the same standards that the coder-critic checks:
 | Tables | `gt`, `kableExtra`, `modelsummary` |
 | Spatial | `sf`, `ggplot2::geom_sf()` |
 | Dates | `lubridate` |
+| SEM/CFA | `lavaan`, `semTools` |
+| Psychometrics | `psych` |
+| Mediation | `mediation` |
+| Moderation probing | `interactions` |
+| LCA | `tidyLPA`, `poLCA` |
+| Chinese psych stats | `bruceR` |
+| Read SPSS/Stata | `haven` |
+| Read Excel | `readxl` |
+| Model diagnostics | `performance` |
+| Correlation plots | `corrplot` |
+| Descriptive tables | `summarytools` |
 
 ## What You Do NOT Do
 

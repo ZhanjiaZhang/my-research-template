@@ -1,13 +1,11 @@
-# CLAUDE.MD -- Empirical Economics Research with Claude Code
+# CLAUDE.MD -- Health Psychology Research with Claude Code
 
 <!-- HOW TO USE: Replace [BRACKETED PLACEHOLDERS] with your project info.
-     Customize Beamer environments for your talk preamble.
-     Keep this file under ~150 lines — Claude loads it every session.
-     See the guide at https://hugosantanna.github.io/clo-author/ for full documentation. -->
+     Keep this file under ~150 lines — Claude loads it every session. -->
 
 **Project:** [YOUR PROJECT NAME]
-**Institution:** [YOUR INSTITUTION]
-**Field:** [YOUR FIELD — Economics by default. Can be adapted to Finance, Accounting, Marketing, etc.]
+**Institution:** Peking University
+**Field:** Health Psychology / Physical Activity / Public Health
 **Branch:** main
 
 ---
@@ -15,11 +13,22 @@
 ## Core Principles
 
 - **Plan first** -- enter plan mode before non-trivial tasks; save plans to `quality_reports/plans/`
-- **Verify after** -- compile and confirm output at the end of every task
-- **Single source of truth** -- Paper `main.tex` is authoritative; talks and supplements derive from it
+- **Verify after** -- confirm output at the end of every task (but do NOT compile LaTeX — see below)
+- **Markdown-first drafting** -- draft ALL content in paper/drafts/*.md; do NOT compile LaTeX or generate PDF during drafting, review, or revision; convert to LaTeX and compile PDF ONLY when I explicitly say "finalize" or "convert to PDF"
+- **Working order** -- Tables & Figures → Results → Method → Discussion → Introduction → Conclusion
 - **Quality gates** -- weighted aggregate score; nothing ships below 80/100; see `quality.md`
 - **Worker-critic pairs** -- every creator has a paired critic; critics never edit files
-- **Auto-memory** -- corrections and preferences are saved automatically via Claude Code's built-in memory system
+- **Auto-memory** -- corrections and preferences are saved automatically
+- **Single source of truth** -- paper/drafts/*.md during drafting; paper/main.tex after final conversion
+- **R only** -- all analysis in R; never generate Python, Stata, or Julia code
+- **No MDPI or Frontiers** -- never cite or reference papers from MDPI or Frontiers publishers
+
+---
+
+## Analysis Language
+
+Primary: R
+Key packages: lavaan, psych, semTools, mediation, interactions, bruceR, corrplot, ggplot2, dplyr, tidyverse, readxl, haven, performance, tidyLPA, poLCA
 
 ---
 
@@ -38,23 +47,22 @@
 ├── CLAUDE.MD                    # This file
 ├── .claude/                     # Rules, skills, agents, hooks
 ├── Bibliography_base.bib        # Centralized bibliography
-├── paper/                       # Main LaTeX manuscript (source of truth)
-│   ├── main.tex                 # Primary paper file
-│   ├── sections/                # Section-level .tex files
-│   ├── figures/                 # Generated figures (.pdf, .png)
-│   ├── tables/                  # Generated tables (.tex)
-│   ├── talks/                   # Beamer presentations
-│   ├── quarto/                  # Quarto RevealJS presentations
-│   ├── preambles/               # LaTeX headers / shared preamble
-│   ├── supplementary/           # Online appendix and supplements
-│   └── replication/             # Replication package for deposit
-├── data/                        # Project data
-│   ├── raw/                     # Original untouched data (often gitignored)
-│   └── cleaned/                 # Processed datasets ready for analysis
-├── scripts/                     # Analysis code (R, Python, Julia)
+├── paper/                       # LaTeX manuscript
+│   ├── main.tex                 # Primary paper file (final stage only)
+│   ├── drafts/                  # Markdown drafts (source of truth during drafting)
+│   ├── sections/                # Section-level .tex files (final conversion only)
+│   ├── figures/                 # Generated figures
+│   ├── tables/                  # Generated tables
+│   ├── preambles/               # LaTeX headers
+│   ├── supplementary/           # Online appendix
+│   └── replication/             # Replication package
+├── data/
+│   ├── raw/                     # Original data (never modify)
+│   └── cleaned/                 # Processed datasets
+├── scripts/R/                   # R analysis scripts
 ├── quality_reports/             # Plans, session logs, reviews, scores
-├── explorations/                # Research sandbox (see rules)
-├── templates/                   # Session log, quality report templates
+├── explorations/                # Research sandbox
+├── templates/                   # Templates for logs and reports
 └── master_supporting_docs/      # Reference papers and data docs
 ```
 
@@ -63,18 +71,9 @@
 ## Commands
 
 ```bash
-# Paper compilation (latexmk handles multi-pass + biber automatically)
+# ONLY at final stage when I say "finalize" or "convert to PDF":
 cd paper && latexmk main.tex
-
-# Talk compilation
-cd paper/talks && latexmk talk.tex
-
-# Clean auxiliary files
-cd paper && latexmk -c
 ```
-
-> **Note:** `paper/latexmkrc` configures XeLaTeX, TEXINPUTS, and BIBINPUTS.
-> On Overleaf, set compiler to XeLaTeX via Menu > Compiler — Overleaf reads `latexmkrc` automatically.
 
 ---
 
@@ -85,9 +84,6 @@ cd paper && latexmk -c
 | 80 | Commit | Weighted aggregate (blocking) |
 | 90 | PR | Weighted aggregate (blocking) |
 | 95 | Submission | Aggregate + all components >= 80 |
-| -- | Advisory | Talks (reported, non-blocking) |
-
-See `quality.md` for weighted aggregation formula.
 
 ---
 
@@ -95,38 +91,17 @@ See `quality.md` for weighted aggregation formula.
 
 | Command | What It Does |
 |---------|-------------|
-| `/new-project [topic]` | Full pipeline: idea → paper (orchestrated) |
+| `/new-project [topic]` | Full pipeline: idea → paper |
 | `/discover [mode] [topic]` | Discovery: interview, literature, data, ideation |
-| `/strategize [mode] [question]` | Identification strategy, pre-analysis plan, or formal theory section (`theory` mode) |
-| `/analyze [dataset]` | End-to-end data analysis |
-| `/write [section]` | Draft paper sections + humanizer pass (`style-guide` mode extracts voice from prior papers) |
-| `/review [file/--flag]` | Quality reviews (routes by target: paper, code, peer) |
-| `/revise [report]` | R&R cycle: classify + route referee comments |
-| `/talk [mode] [format]` | Create, audit, or compile Beamer presentations |
+| `/strategize [mode]` | Research design, pre-analysis plan |
+| `/analyze [dataset]` | End-to-end data analysis (Tables & Figures first) |
+| `/write [section]` | Draft paper sections (to paper/drafts/*.md, NOT .tex) |
+| `/review [file/--flag]` | Quality reviews |
+| `/revise [report]` | R&R cycle |
+| `/talk [mode] [format]` | Create presentations |
 | `/submit [mode]` | Journal targeting → package → audit → final gate |
-| `/tools [subcommand]` | Utilities: commit, compile, validate-bib, journal, etc. |
-| `/checkpoint [--flag]` | Session handoff: memory + SESSION_REPORT + research journal (+ Obsidian if configured) |
-
----
-
-<!-- CUSTOMIZE: Replace the example entries below with your own
-     Beamer environments for talks. -->
-
-## Beamer Custom Environments (Talks)
-
-| Environment       | Effect        | Use Case       |
-|-------------------|---------------|----------------|
-| `[your-env]`      | [Description] | [When to use]  |
-
----
-
-## Output Organization
-
-<!-- Options: by-script (default) or by-purpose -->
-Output organization: by-script
-
-<!-- by-script:  paper/figures/main_regression/figure1.pdf, paper/tables/main_regression/table1.tex -->
-<!-- by-purpose: paper/figures/estimation/coefplot_main.pdf, paper/tables/robustness/alt_controls.tex -->
+| `/tools [subcommand]` | Utilities: commit, validate-bib, etc. |
+| `/checkpoint [--flag]` | Session handoff: memory + reports |
 
 ---
 
@@ -134,7 +109,7 @@ Output organization: by-script
 
 | Component | File | Status | Description |
 |-----------|------|--------|-------------|
-| Paper | `paper/main.tex` | [draft/submitted/R&R] | [Brief description] |
-| Data | `scripts/R/` | [complete/in-progress] | [Analysis description] |
-| Replication | `paper/replication/` | [not started/ready] | [Deposit status] |
-| Job Market Talk | `paper/talks/job_market_talk.tex` | -- | [Status] |
+| Paper | paper/drafts/ | [not started/draft/complete] | [Brief description] |
+| Data | data/raw/ | [raw/cleaned/analyzed] | [Data description] |
+| Analysis | scripts/R/ | [not started/in-progress/complete] | [Analysis description] |
+| Replication | paper/replication/ | [not started/ready] | [Deposit status] |

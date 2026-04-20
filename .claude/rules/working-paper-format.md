@@ -1,6 +1,11 @@
-# Working Paper Format Standard
+# Paper Format Standard (APA 7th Edition)
 
-All LaTeX papers generated or reviewed by this system must conform to the standard economics working paper format. This rule applies to the writer, writer-critic, and verifier agents.
+All papers generated or reviewed by this system must conform to APA 7th edition formatting. This rule applies to the writer, writer-critic, and verifier agents.
+
+> **Compilation discipline:** Do NOT compile LaTeX during drafting, review, or
+> revision. All drafting happens in `paper/drafts/*.md`. Compilation (latexmk,
+> xelatex) happens only at the final conversion stage, when the user says
+> "finalize" or "convert to PDF".
 
 ## Document Class and Layout
 
@@ -182,30 +187,25 @@ Rules:
 Abstract text here.
 \end{abstract}
 
-\vspace{1em}
-\noindent \textbf{JEL Codes:} X00, Y00
-
 \vspace{0.5em}
-\noindent \textbf{Keywords:} keyword one, keyword two
+\noindent \textit{Keywords:}\quad keyword one, keyword two, keyword three
 ```
 
-- Abstract must have `\noindent` and `\singlespacing`
-- Abstract should be 150 words or fewer
-- JEL codes and keywords follow the abstract, outside `\begin{abstract}`
-- The entire title page must fit on one page
+- Abstract is on its own page (APA), with `\noindent` and `\singlespacing`
+- Abstract should be 150-250 words
+- Keywords follow the abstract: italic label, 3-5 terms, indented
+- **No JEL codes** — this is not the economics working paper format
 
-## Section Structure
+## Section Structure (APA 7th Edition)
 
-Standard economics paper order:
-1. Introduction
-2. Background / Institutional Setting (if needed)
-3. Literature Review (or combined with Introduction)
-4. Data
-5. Empirical Strategy / Methodology
-6. Results
-7. Discussion (if separate from Results)
-8. Robustness (if separate section)
-9. Conclusion
+Standard APA paper order:
+1. Title Page (with running head)
+2. Abstract (separate page, keywords italicized below — no JEL codes)
+3. Introduction — the paper title stands as the heading (APA does NOT label this section "Introduction")
+4. Method — required subsections: Participants, Measures, Procedure, Data Analysis
+5. Results
+6. Discussion
+7. References
 
 Each section uses `\section{}` with `\label{sec:name}`. Subsections use `\subsection{}`.
 
@@ -255,7 +255,8 @@ Note: `paper/latexmkrc` configures XeLaTeX mode, TEXINPUTS, and BIBINPUTS. On Ov
 - `\textbf{}` wrapping `\title{}` (-3)
 - `\and` between authors instead of `\quad` (-3)
 - Repeated affiliation text outside `\thanks{}` (-3)
-- Missing JEL codes or keywords (-5)
+- Missing keywords after abstract (APA: 3-5 keywords, italic label, indented) (-5)
+- Method section missing required subsections (Participants / Measures / Procedure / Data Analysis) (-10)
 - `\hline` instead of `booktabs` rules (-3)
 - Missing table notes on any table (-5)
 - Missing figure notes on any figure (-5)

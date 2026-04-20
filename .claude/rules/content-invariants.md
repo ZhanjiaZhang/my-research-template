@@ -16,7 +16,7 @@ These are non-negotiable. Every agent checks against them. Violations are deduct
 
 **INV-5.** Abstract is 150 words or fewer.
 
-**INV-6.** JEL codes and keywords present after the abstract.
+**INV-6.** Keywords present after the abstract (APA format: 3-5 keywords, italic, indented). No JEL codes.
 
 **INV-7.** Notation is consistent across all sections — the same symbol means the same thing everywhere. Different concepts get different symbols.
 

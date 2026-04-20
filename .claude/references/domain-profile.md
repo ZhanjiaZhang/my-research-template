@@ -1,16 +1,14 @@
 # Domain Profile
 
 <!--
-HOW TO USE: Fill this in manually OR let /discover (interactive interview) generate it.
+HOW TO USE: This profile is pre-filled for Health Psychology / Physical Activity.
 All agents read this file to calibrate their field-specific behavior.
-Delete sections that don't apply. Add sections specific to your field.
-If no field is specified, agents default to applied economics.
 -->
 
 ## Field
 
-**Primary:** [e.g., Health Economics, Labor Economics, Development, IO, Public Finance]
-**Adjacent subfields:** [e.g., Labor, Public, IO — fields whose methods and journals overlap]
+**Primary:** Health Psychology / Physical Activity and Mental Health
+**Adjacent subfields:** Behavioral Medicine, Exercise Psychology, Public Health, Positive Psychology
 
 ---
 
@@ -20,30 +18,49 @@ If no field is specified, agents default to applied economics.
 
 | Tier | Journals |
 |------|----------|
-| Top-5 | AER, Econometrica, JPE, QJE, REStud |
-| Top field | [e.g., JHE, RAND JE, AEJ:EP, AEJ:Applied] |
-| Strong field | [e.g., Health Affairs, AJHE, JPubE, JHR] |
-| Specialty | [e.g., Medical Care, Health Services Research] |
+| Top | Health Psychology (APA), Annals of Behavioral Medicine |
+| Strong | International Journal of Behavioral Nutrition and Physical Activity, Psychology of Sport and Exercise |
+| Good | Health Psychology Review, British Journal of Health Psychology |
+| Broad | BMC Public Health, Preventive Medicine |
+
+**NOTE:** Exclude ALL journals under MDPI and Frontiers publishers. Never cite or reference papers from these two publishers.
 
 ---
 
 ## Common Data Sources
 
-<!-- The Explorer prioritizes these. The explorer-critic knows their quirks. -->
+<!-- Field-level instruments and datasets, not project-specific. -->
 
-| Dataset | Type | Access | Notes |
-|---------|------|--------|-------|
-| [e.g., CPS] | [survey/admin/panel] | [public/restricted] | [key strengths and limitations] |
+| Dataset / Instrument | Type | Access | Notes |
+|----------------------|------|--------|-------|
+| IPAQ | Self-report PA measure | Public instrument | Short/long forms; MET-minutes; Craig et al. (2003) |
+| DASS-21 | Depression/Anxiety/Stress | Public instrument | 7 items per subscale; scores doubled for DASS-42 norms |
+| Ryff PWB Scales | Psychological well-being | Licensed | 6 dimensions; 42/84-item versions |
+| PANAS | Positive/Negative Affect | Public | 10+10 items; Watson et al. (1988) |
+| PHQ-9 | Depression screening | Public | 9 items; clinical cutoffs |
+| GAD-7 | Anxiety screening | Public | 7 items; clinical cutoffs |
+| SF-36 / SF-12 | Health-related quality of life | Licensed | Physical + mental component scores |
+| BRFSS | US population health survey | Public (CDC) | Large N; cross-sectional; behavioral risk factors |
+| NHANES | US population survey | Public (CDC) | Accelerometer + survey; objective PA |
 
 ---
 
-## Common Identification Strategies
+## Common Analysis Methods
 
 <!-- The Strategist considers these first. The strategist-critic knows field-specific threats. -->
 
-| Strategy | Typical Application | Key Assumption to Defend |
-|----------|-------------------|------------------------|
-| [e.g., State-level DiD] | [Policy variation across states] | [Parallel trends in outcomes across treated/control states] |
+| Method | Typical Application | Key Assumption |
+|--------|---------------------|----------------|
+| Descriptive statistics | Sample characteristics, variable distributions | Appropriate summary statistics for data type |
+| Multiple regression | Predicting outcomes from multiple predictors | Linearity, normality of residuals, homoscedasticity |
+| Mediation (Baron & Kenny / Hayes PROCESS / SEM) | Testing indirect effects of X on Y through M | Temporal precedence; no unmeasured confounders |
+| Moderation | Conditional effects (e.g., gender, age differences) | Interaction correctly specified; sufficient power |
+| SEM / Path analysis | Testing complex theoretical models | Correct model specification; adequate sample size |
+| CFA / Measurement model | Validating scale factor structure | Factor loadings > .40; adequate fit |
+| Cross-lagged panel model (CLPM / RI-CLPM) | Temporal/causal ordering with longitudinal data | Stationarity; no time-varying confounders |
+| Latent class analysis (LCA) | Identifying unobserved subgroups | Local independence; correct number of classes |
+| Multi-group SEM | Testing invariance across groups | Configural → metric → scalar invariance |
+| HLM / Multilevel modeling | Nested data (students in schools) | Random effects correctly specified |
 
 ---
 
@@ -51,11 +68,20 @@ If no field is specified, agents default to applied economics.
 
 <!-- The Coder and Writer follow these. The writer-critic checks for them. -->
 
-- [e.g., Binary outcomes → report LPM alongside logit/probit marginal effects]
-- [e.g., Cost outcomes → log transform or GLM (Gamma, log link)]
-- [e.g., Clustering at state level for state-level policy variation]
-- [e.g., Always discuss moral hazard / adverse selection implications]
-- [e.g., Welfare analysis expected in top-5 submissions]
+- Report Cronbach's α (or McDonald's ω) for every scale used
+- Report fit indices for all CFA/SEM: χ², df, CFI (≥.95), TLI (≥.95), RMSEA (≤.06 with 90% CI), SRMR (≤.08)
+- Bootstrap indirect effects with ≥5,000 resamples for mediation
+- Report standardized (β) alongside unstandardized (B) path coefficients
+- APA 7th edition formatting throughout
+- Tables follow APA format: no vertical lines, three horizontal rules only
+- Report effect sizes (Cohen's d, η², R²) alongside p-values
+- Address common method bias (Harman's single factor test or latent method factor)
+- Cross-sectional designs: explicitly caveat against causal language
+- Missing data: report pattern (MCAR/MAR/MNAR) and handling method (listwise/FIML/MI)
+- Measurement invariance required before group comparisons in SEM
+- For LCA: report fit indices (AIC, BIC, entropy, BLRT) for multiple class solutions
+- For CLPM: report both autoregressive and cross-lagged paths
+- Never cite papers from MDPI or Frontiers publishers
 
 ---
 
@@ -64,8 +90,20 @@ If no field is specified, agents default to applied economics.
 <!-- The Writer and writer-critic enforce these. -->
 
 | Symbol | Meaning | Anti-pattern |
-|--------|---------|-------------|
-| [e.g., $Y_{it}$] | [Outcome for individual i at time t] | [Don't use $y$ without subscripts] |
+|--------|---------|--------------|
+| X | Independent/predictor variable | Don't use IV (confusion with instrumental variable) |
+| M | Mediator variable | Don't use "mediating variable" |
+| Y | Dependent/outcome variable | Don't use DV without definition |
+| W | Moderator variable | — |
+| a | Path from X to M | — |
+| b | Path from M to Y (controlling for X) | — |
+| c | Total effect of X on Y | — |
+| c' | Direct effect of X on Y (controlling for M) | — |
+| ab | Indirect effect (= a × b) | Don't call it "mediation effect" |
+| β | Standardized path coefficient | Don't confuse with unstandardized B |
+| B | Unstandardized path coefficient | — |
+| α | Cronbach's alpha (reliability) | — |
+| CFI, TLI, RMSEA, SRMR | Model fit indices | Always report all four together |
 
 ---
 
@@ -74,34 +112,32 @@ If no field is specified, agents default to applied economics.
 <!-- The Librarian ensures these are cited when relevant. The strategist-critic knows their methods. -->
 
 | Paper | Why It Matters |
-|-------|---------------|
-| [e.g., Finkelstein et al. (2012)] | [Oregon HIE — gold standard for insurance effects] |
+|-------|----------------|
+| Warburton et al. (2006) | PA health benefits evidence review |
+| Rebar et al. (2015) | Meta-meta-analysis: PA on depression/anxiety |
+| Hayes (2022) | Conditional process analysis standard |
+| Baron & Kenny (1986) | Original mediation framework |
+| Lovibond & Lovibond (1995) | DASS-21 development |
+| Ryff (1989) | Psychological well-being 6-factor model |
+| Craig et al. (2003) | IPAQ validation |
+| Watson et al. (1988) | PANAS development |
+| Preacher & Hayes (2008) | Bootstrap mediation testing |
+| Hu & Bentler (1999) | CFA/SEM fit index cutoffs |
+| Kline (2023) | SEM textbook reference |
+| Hamaker et al. (2015) | RI-CLPM methodology |
+| Nylund et al. (2007) | LCA class enumeration criteria |
 
 ---
 
 ## Theoretical Foundational References
 
-<!-- The Theorist and theorist-critic default to these anchors when building or reviewing a theory section.
-     Only needed if the paper has a formal theory section (econometric methods, theory+empirics,
-     structural identification, or methodological reduced-form).
-     Leave empty to fall back to the generic econometric theory defaults baked into the theorist agent. -->
-
-| Topic | Anchor references |
-|-------|------------------|
-| [e.g., DiD with staggered adoption] | [e.g., Callaway & Sant'Anna (2021); Sant'Anna & Zhao (2020)] |
-| [e.g., Semiparametric efficiency] | [e.g., Newey (1990, 1994); Bickel-Klaassen-Ritov-Wellner (1993)] |
+<!-- Leave empty — not needed for applied empirical work. -->
 
 ---
 
 ## Paper Author Team
 
-<!-- Used by the theorist-critic to calibrate respect. If the authors are themselves among the reference
-     literature on a topic, the critic avoids lecturing them on their own contributions.
-     List author surnames + the topics they are foundational on. -->
-
-| Author | Foundational on |
-|--------|----------------|
-| [e.g., Callaway] | [DiD with staggered adoption, $ATT(g,t)$] |
+<!-- Leave empty. -->
 
 ---
 
@@ -109,19 +145,34 @@ If no field is specified, agents default to applied economics.
 
 <!-- The domain-referee and methods-referee watch for these. -->
 
-- [e.g., "Why not use the Oregon HIE?" — must address if studying insurance effects]
-- [e.g., "Selection into treatment" — always a concern in health care utilization studies]
-- [e.g., "Moral hazard vs adverse selection" — referees expect you to distinguish]
-- [e.g., "External validity" — Medicaid population ≠ general population]
+- "This is cross-sectional — you can't make causal claims"
+- "Common method bias — all self-report from same source at same time"
+- "Self-reported PA is unreliable — why not accelerometer?"
+- "Why this depression measure and not [alternative]?"
+- "Mediation requires temporal precedence — cross-sectional limitation"
+- "Reverse causality? Depression → less PA, not just PA → less depression"
+- "Effect sizes are small — clinically meaningful?"
+- "Multiple testing — did you correct for familywise error?"
+- "Measurement invariance not tested before group comparisons"
+- "Sample generalizability — college students ≠ general population"
+- "Why not use latent variables instead of observed composites?"
+- "For LCA: how did you decide the number of classes?"
+- "For CLPM: did you consider RI-CLPM to separate within/between effects?"
 
 ---
 
 ## Quality Tolerance Thresholds
 
-<!-- Customize for your domain's standards. Used by quality.md. -->
+<!-- Used by quality.md. -->
 
 | Quantity | Tolerance | Rationale |
 |----------|-----------|-----------|
-| Point estimates | [e.g., 1e-6] | [Numerical precision] |
-| Standard errors | [e.g., 1e-4] | [MC variability] |
-| Coverage rates | [e.g., ± 0.01] | [Simulation with B reps] |
+| Factor loadings | ≥ 0.40 | Below this, item does not load adequately |
+| CFI / TLI | ≥ 0.95 | Hu & Bentler (1999) |
+| RMSEA | ≤ 0.06 | Hu & Bentler (1999) |
+| SRMR | ≤ 0.08 | Hu & Bentler (1999) |
+| Cronbach's α | ≥ 0.70 | Nunnally (1978) |
+| Bootstrap resamples | ≥ 5,000 | Standard for indirect effects |
+| Indirect effect CI | Must not include 0 | Significance criterion |
+| LCA entropy | ≥ 0.80 | Adequate classification accuracy |
+| N:parameter ratio (SEM) | ≥ 10:1 | Minimum for stable estimates |

@@ -220,3 +220,23 @@ For sequential: `RNGkind("L'Ecuyer-CMRG")` before `set.seed()`.
 - `data.table` modifies in place with `:=` — use it, don't copy
 - Profile with `profvis::profvis()` before micro-optimizing
 - The bootstrap loop is always the bottleneck — parallelize it
+
+## Health Psychology / SEM Packages
+
+| Package | Purpose |
+|---------|---------|
+| `lavaan` | SEM, CFA, mediation, path analysis, CLPM |
+| `semTools` | SEM utilities (measurement invariance, reliability, auxiliary functions) |
+| `psych` | Psychometrics (alpha, omega, factor analysis, descriptives) |
+| `mediation` | Causal mediation analysis |
+| `interactions` | Moderation probing (simple slopes, Johnson-Neyman) |
+| `bruceR` | Chinese psychology research utilities |
+| `performance` | Model diagnostics (multicollinearity, normality) |
+| `corrplot` | Correlation matrix visualization |
+| `readxl` | Read Excel files |
+| `haven` | Read SPSS/Stata files |
+| `tidyverse` | General data wrangling (dplyr, tidyr, ggplot2, etc.) |
+| `tidyLPA` | Latent profile analysis (Gaussian mixtures) |
+| `poLCA` | Latent class analysis (categorical indicators) |
+| `lm.beta` | Standardized regression coefficients |
+| `summarytools` | Descriptive statistics tables |

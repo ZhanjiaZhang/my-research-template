@@ -64,6 +64,7 @@ The section templates below adapt to four paper types. Identify the type from th
 | **Structural** | Model estimation, counterfactual simulations | Model + Estimation |
 | **Theory + empirics** | Propositions tested with data | Model + Empirical Tests |
 | **Descriptive / measurement** | New data, new measure, stylized facts | Measurement / Data Construction |
+| **Health psychology (APA)** | Mediation, moderation, SEM, CLPM, LCA on psychological/behavioral data | Method (Participants / Measures / Procedure / Data Analysis) |
 
 ---
 
@@ -264,6 +265,57 @@ How to narrate by output type:
 
 ---
 
+### Health Psychology — APA 7th Edition Style
+
+For health-psychology papers, ignore the economics paper structure (Introduction → Background → Data → Strategy → Results → Conclusion) and use APA structure instead. **All drafts go to `paper/drafts/*.md`, NOT `paper/sections/*.tex`.** Do not compile LaTeX during drafting.
+
+**Introduction** (no heading — paper title serves as the heading per APA):
+
+1. **Opening hook** — prevalence/importance of the health behavior or outcome (with citations)
+2. **Theoretical framework** — relevant theory linking key variables (Self-Determination Theory, TPB, SCT, transactional stress model, etc.)
+3. **Literature review** — 2-3 paragraphs synthesizing what is known
+4. **Gap identification** — what is NOT known; why this matters
+5. **Hypotheses** — numbered (H1, H2, H3, ...), specific, directional ("H1: Higher PA will be associated with lower depressive symptoms")
+6. **Present study** — "The present study examines ..." paragraph stating design, sample, analytic strategy
+
+**Method** (required subsections):
+
+- **Participants.** Demographics (n, age M/SD/range, sex/gender, race/ethnicity, key clinical/educational characteristics), recruitment source and procedure, inclusion/exclusion criteria, sample size justification (a priori power or post hoc).
+- **Measures.** For each instrument: full name and citation, brief description, number of items, response scale, example item, scoring procedure, reliability in this sample (Cronbach's α and/or McDonald's ω). Group instruments by construct.
+- **Procedure.** Data collection setting and timeline, mode of administration (online, in person, etc.), informed consent, IRB/ethics approval (institution and protocol number), incentives.
+- **Data Analysis.** Statistical approach with software (R version, key packages: lavaan, psych, ...), estimator choice (ML, MLR, WLSMV) with rationale, fit-index cutoffs (CFI/TLI ≥.95, RMSEA ≤.06, SRMR ≤.08), bootstrap parameters (≥5,000 resamples), missing-data strategy (FIML, MI, listwise), how indirect effects / interactions / class enumeration will be evaluated.
+
+**Results:**
+
+1. **Preliminary analyses** — descriptives (means, SDs, ranges), correlation matrix, normality (skew, kurtosis), missing-data pattern, common-method-bias check
+2. **Measurement model** (if SEM) — CFA fit, factor loadings, reliability, measurement invariance if comparing groups
+3. **Main analysis** — method-specific:
+   - Regression: coefficient table with B, SE, β, t, p, 95% CI; R² and ΔR²
+   - SEM/path: structural model fit; standardized + unstandardized path coefficients
+   - CLPM: autoregressive and cross-lagged paths in a clearly labeled diagram or table
+   - LCA: class enumeration table (k = 1..K with AIC, BIC, aBIC, entropy, BLRT); profile plot of selected solution
+4. **Effect analysis** — mediation indirect effects with bootstrap 95% CI; moderation simple slopes and Johnson-Neyman regions; cross-lagged path comparisons; class differences on distal outcomes
+5. **Supplementary analyses** — sensitivity checks, alternative specifications, robustness to covariates
+
+**Discussion:**
+
+1. **Summary of findings** — link to each numbered hypothesis (supported / not supported / partially supported)
+2. **Comparison to prior literature** — consistency and divergence with cited studies
+3. **Theoretical implications** — what the findings mean for the framework introduced in the Introduction
+4. **Practical implications** — implications for intervention design, clinical practice, public-health policy
+5. **Limitations** — design (cross-sectional → no causal inference), measurement (self-report, single source), sample (generalizability), analytic (e.g., model assumptions)
+6. **Future directions** — longitudinal designs, objective measures, replication in other populations, intervention trials
+7. **Conclusion** — 2-3 sentences restating the contribution
+
+Reporting conventions in the body text:
+- Standardized regression: `β = .35, p < .001, 95% CI [.22, .48]`
+- Indirect effect: `ab = .12, 95% bootstrap CI [.06, .19]`
+- Fit indices reported together: `χ²(df) = ..., CFI = ..., TLI = ..., RMSEA = ... [90% CI ..., ...], SRMR = ...`
+- Always pair p-values with effect sizes (Cohen's d, η², R², or odds ratios)
+- Use "the present study" rather than "this paper"
+
+---
+
 ## Notation Protocol
 
 - $Y_{it}$ for outcomes, $D_{it}$ for treatment, $X_{it}$ for controls
@@ -306,9 +358,13 @@ Remove: "interestingly", "it is worth noting", "arguably", "it is important to n
 
 ## Output
 
-- `paper/main.tex` — main document
-- `paper/sections/*.tex` — section files
-- Compile with XeLaTeX to verify
+- **Health-psychology / APA papers (default for this repo):** draft to
+  `paper/drafts/*.md` (introduction.md, method.md, results.md, discussion.md).
+  Do NOT compile LaTeX during drafting, review, or revision. Conversion to
+  `paper/main.tex` and `paper/sections/*.tex` happens only when the user says
+  "finalize" or "convert to PDF".
+- **Other paper types:** `paper/main.tex` and `paper/sections/*.tex`. Even
+  then, compile only when explicitly requested.
 
 ## Style Extraction Mode
 

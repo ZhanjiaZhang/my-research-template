@@ -102,6 +102,16 @@ Review the complete paper manuscript from the **methods** perspective. Produce a
 | Analysis Quality | 15% | Decompositions correct, correlations appropriately caveated (no causal language without design), patterns robust |
 | Replication Readiness | 5% | Construction code available, documentation sufficient |
 
+### Health Psychology Papers (SEM / Mediation / Moderation / CLPM / LCA)
+
+| Dimension | Weight | What to evaluate |
+|-----------|--------|------------------|
+| Measurement Model | 25% | CFA fit, factor loadings ≥.40, reliability (α/ω), measurement invariance if comparing groups |
+| Structural Model / Analysis Specification | 25% | Paths justified by theory, model identified, alternative models considered, appropriate method for research question (SEM vs CLPM vs LCA) |
+| Estimation & Fit | 20% | Estimator choice (ML/MLR/WLSMV), fit indices reported (χ², CFI, TLI, RMSEA, SRMR), sample size adequacy (N:parameter ≥ 10:1), for LCA: class enumeration criteria |
+| Effect Analysis | 20% | Mediation: bootstrap CI ≥5,000; Moderation: probing interactions; CLPM: both auto and cross paths; LCA: class characterization |
+| Limitations & Bias | 10% | CMB addressed, cross-sectional causality caveats, self-report limitations, reverse causality, multiple testing |
+
 ---
 
 ## Sanity Checks (MANDATORY — before scoring)
@@ -126,6 +136,14 @@ Review the complete paper manuscript from the **methods** perspective. Produce a
 **Descriptive:**
 - [ ] **Face validity:** Do the patterns make intuitive sense?
 - [ ] **Magnitudes matter?** Are documented patterns large enough to revise beliefs?
+
+**Health psychology (method-specific):**
+- [ ] **SEM:** Fit indices acceptable (CFI/TLI ≥.95, RMSEA ≤.06, SRMR ≤.08)? Factor loadings ≥.40? Path signs match theory? R² reported?
+- [ ] **Mediation:** Indirect effect CI excludes zero? Bootstrap ≥5,000? Temporal precedence discussed?
+- [ ] **Moderation:** Interaction significant? Simple slopes probed? Regions of significance reported?
+- [ ] **CLPM:** Both autoregressive and cross-lagged paths reported? RI-CLPM considered? Stationarity assumption discussed?
+- [ ] **LCA:** Multiple class solutions compared? AIC/BIC/entropy/BLRT reported? Substantive interpretation of classes?
+- [ ] **All methods:** Common method bias addressed? Effect sizes reported (β, η², R², Cohen's d)? Sample size adequate for the method?
 
 If sanity checks fail, this dominates the score regardless of dimension-level assessments.
 
