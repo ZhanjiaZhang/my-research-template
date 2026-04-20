@@ -7,7 +7,7 @@
 An open-source [Claude Code](https://docs.anthropic.com/en/docs/claude-code) scaffold for empirical economics research. Provides structured workflows from literature review to journal submission. Can be adapted to other fields (finance, accounting, marketing, management) by customizing the domain profile and journal profiles.
 
 **Live guide:** [hugosantanna.github.io/clo-author](https://hugosantanna.github.io/clo-author/)
-<br>**Built on:** [Pedro Sant'Anna's claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow)
+`<br>`**Built on:** [Pedro Sant&#39;Anna&#39;s claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow)
 
 ---
 
@@ -32,6 +32,18 @@ Claude reads the configuration, fills in your project details, and plans the app
 
 **Using VS Code?** Open the Claude Code panel instead. Everything works the same.
 
+## Here is my start prompt
+
+
+Clone this template, open in VS Code, put your data in data/raw/,
+then paste this into Claude Code:
+
+**>** I am starting a new research project on [TOPIC].
+**>** My data file is at data/raw/[FILENAME].
+**>** Read CLAUDE.md and set up this project.
+**>** Enter plan mode first.
+
+
 ---
 
 ## What It Does
@@ -44,17 +56,17 @@ You describe a task. Claude plans the approach (you approve), implements it, run
 
 Every creator has a paired critic. Critics can't edit files; creators can't score themselves.
 
-| Phase | Worker (Creates) | Critic (Reviews) |
-|-------|-----------------|-----------------|
-| Discovery | Librarian | librarian-critic |
-| Discovery | Explorer | explorer-critic |
-| Strategy | Strategist | strategist-critic |
-| Execution | Coder | coder-critic |
-| Execution | Data-engineer | coder-critic |
-| Paper | Writer | writer-critic |
-| Peer Review | Editor → domain-referee + methods-referee | — |
-| Presentation | Storyteller | storyteller-critic |
-| Infrastructure | Orchestrator, Verifier | — |
+| Phase          | Worker (Creates)                           | Critic (Reviews)   |
+| -------------- | ------------------------------------------ | ------------------ |
+| Discovery      | Librarian                                  | librarian-critic   |
+| Discovery      | Explorer                                   | explorer-critic    |
+| Strategy       | Strategist                                 | strategist-critic  |
+| Execution      | Coder                                      | coder-critic       |
+| Execution      | Data-engineer                              | coder-critic       |
+| Paper          | Writer                                     | writer-critic      |
+| Peer Review    | Editor → domain-referee + methods-referee | —                 |
+| Presentation   | Storyteller                                | storyteller-critic |
+| Infrastructure | Orchestrator, Verifier                     | —                 |
 
 ### Simulated Peer Review
 
@@ -66,6 +78,7 @@ Every creator has a paired critic. Critics can't edit files; creators can't scor
 4. **Editorial decision** — editor classifies each concern as FATAL / ADDRESSABLE / TASTE, sides with one referee when they disagree, produces MUST / SHOULD / MAY action items
 
 Additional modes:
+
 - `--stress [journal]` — adversarial referees for pre-submission battle testing
 - `--peer --r2 [journal]` — R&R second round with referee memory (checks whether prior concerns were addressed)
 - Max 3 rounds, then the editor's patience runs out — just like real life
@@ -74,23 +87,23 @@ Additional modes:
 
 ### 10 Slash Commands
 
-| Category | Commands |
-|----------|----------|
-| **Research** | `/new-project`, `/discover`, `/strategize`, `/analyze`, `/write` |
-| **Review** | `/review`, `/revise` |
-| **Output** | `/talk`, `/submit` |
-| **Tools** | `/tools` (commit, compile, validate-bib, journal, learn, deploy, context) |
+| Category           | Commands                                                                    |
+| ------------------ | --------------------------------------------------------------------------- |
+| **Research** | `/new-project`, `/discover`, `/strategize`, `/analyze`, `/write`  |
+| **Review**   | `/review`, `/revise`                                                    |
+| **Output**   | `/talk`, `/submit`                                                      |
+| **Tools**    | `/tools` (commit, compile, validate-bib, journal, learn, deploy, context) |
 
 ### Quality Gates
 
 Weighted aggregate scoring with per-component minimums:
 
-| Score | Gate | Applies To |
-|-------|------|------------|
-| 80 | Commit | Weighted aggregate (blocking) |
-| 90 | PR | Weighted aggregate (blocking) |
-| 95 | Submission | Aggregate + all components >= 80 |
-| -- | Advisory | Talks (reported, non-blocking) |
+| Score | Gate       | Applies To                       |
+| ----- | ---------- | -------------------------------- |
+| 80    | Commit     | Weighted aggregate (blocking)    |
+| 90    | PR         | Weighted aggregate (blocking)    |
+| 95    | Submission | Aggregate + all components >= 80 |
+| --    | Advisory   | Talks (reported, non-blocking)   |
 
 ---
 
@@ -122,12 +135,12 @@ your-project/
 
 ## Prerequisites
 
-| Tool | Required For | Install |
-|------|-------------|---------|
-| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | Everything | `npm install -g @anthropic-ai/claude-code` |
-| XeLaTeX | Paper compilation | [TeX Live](https://tug.org/texlive/) or [MacTeX](https://tug.org/mactex/) |
-| R | Analysis & figures | [r-project.org](https://www.r-project.org/) |
-| [gh CLI](https://cli.github.com/) | GitHub integration | `brew install gh` (macOS) |
+| Tool                                                       | Required For       | Install                                                             |
+| ---------------------------------------------------------- | ------------------ | ------------------------------------------------------------------- |
+| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | Everything         | `npm install -g @anthropic-ai/claude-code`                        |
+| XeLaTeX                                                    | Paper compilation  | [TeX Live](https://tug.org/texlive/) or [MacTeX](https://tug.org/mactex/) |
+| R                                                          | Analysis & figures | [r-project.org](https://www.r-project.org/)                            |
+| [gh CLI](https://cli.github.com/)                             | GitHub integration | `brew install gh` (macOS)                                         |
 
 Optional: Python, Julia (for multi-language analysis), [Quarto](https://quarto.org) (web slides).
 
@@ -146,9 +159,9 @@ Optional: Python, Julia (for multi-language analysis), [Quarto](https://quarto.o
 
 ## Origin
 
-This project builds on [Pedro Sant'Anna's claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow), which was built for Econ 730 at Emory University. The Clo-Author reorients that infrastructure from lecture production to empirical economics research.
+This project builds on [Pedro Sant&#39;Anna&#39;s claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow), which was built for Econ 730 at Emory University. The Clo-Author reorients that infrastructure from lecture production to empirical economics research.
 
-Maintained by [Hugo Sant'Anna](https://hsantanna.org) at UAB.
+Maintained by [Hugo Sant&#39;Anna](https://hsantanna.org) at UAB.
 
 ---
 
